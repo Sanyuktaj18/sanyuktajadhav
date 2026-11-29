@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanyukta Jadhav | Investment Product Analyst</title>
+<meta name="description" content="Investment Product Analyst based in Boston, MA. Equity strategy, performance attribution, and client reporting.">
+<script>document.documentElement.classList.add('js');</script>
+<script>
+/* VIDEO SETTINGS
+   - Background video: put a file named background.mp4 next to this page (short, silent loop, under ~10 MB).
+   - Intro video:      put a file named intro.mp4 next to this page,
+                       OR paste a YouTube video ID below (the part after v= in the link).
+   If neither exists, the video parts simply stay hidden. */
+window.PORTFOLIO_VIDEO = { youtube: '' };
+</script>
+<!--
+  HOW TO EDIT: change any text below, save, and re-upload to GitHub.
+  Lines marked CONFIRM are numbers that changed between resume versions.
+  Keep only the figures you can defend in an interview.
+  Files needed in the same folder: index.html (this file, renamed) and nyc-skyline.jpg
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090c;--text:#dde2ea;--muted:#8a93a3;--head:#f4f6fa;--accent:#5eead4;--accent-soft:rgba(94,234,212,.12);
+  --line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035);--shade-a:.5;--shade-b:.95;--spot:rgba(94,234,212,.10);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--base:1rem;
+}
+:root[data-font="serif"]{--font:"Source Serif 4",Georgia,"Times New Roman",serif;--base:1.06rem}
+:root[data-font="mono"]{--font:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--base:.92rem}
+:root[data-font="grotesk"]{--font:"Space Grotesk","Inter",system-ui,Helvetica,Arial,sans-serif;--base:1rem}
+:root[data-theme="light"]{
+  --bg:#f6f7f9;--text:#2a313c;--muted:#5d6675;--head:#0e1218;--accent:#0f766e;--accent-soft:rgba(15,118,110,.1);
+  --line:rgba(0,0,0,.1);--card:rgba(0,0,0,.025);--shade-a:.82;--shade-b:.96;--spot:rgba(15,118,110,.08);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:calc(100% * var(--scale,1.06))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--base);line-height:1.7;
+  -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+::selection{background:var(--accent);color:#04100e}
+a{color:inherit}
+
+/* ---------- Background layers ---------- */
+.bg-img{position:fixed;inset:0;z-index:-4;background:url("nyc-skyline.jpg") center/cover no-repeat}
+.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity 1.4s ease}
+.bg-video.on{opacity:1}
+.bg-shade{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,9,12,var(--shade-a)) 0%,rgba(7,9,12,.88) 55%,rgba(7,9,12,var(--shade-b)) 100%)}
+:root[data-theme="light"] .bg-shade{background:linear-gradient(90deg,rgba(246,247,249,var(--shade-a)) 0%,rgba(246,247,249,.92) 55%,rgba(246,247,249,var(--shade-b)) 100%)}
+.spot{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(620px circle at var(--mx,30%) var(--my,25%),var(--spot),transparent 70%)}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:80}
+
+/* ---------- Layout ---------- */
+.layout{width:min(1140px,92%);margin-inline:auto;display:grid;grid-template-columns:minmax(280px,38%) 1fr;gap:4rem}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:5rem 0 2.2rem}
+main{padding:5rem 0 3rem}
+
+.eyebrow{margin:0 0 .9rem;color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+h1{margin:0;color:var(--head);font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.role{margin:.8rem 0 0;color:var(--head);font-size:1.25rem;font-weight:500}
+.tag{margin:.7rem 0 0;max-width:30ch;color:var(--muted);min-height:3.2em}
+#rotator{color:var(--accent);font-weight:600;display:inline-block;transition:opacity .35s,transform .35s}
+#rotator.out{opacity:0;transform:translateY(6px)}
+
+.toc{margin:3rem 0 0;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;gap:1rem;padding:.55rem 0;text-decoration:none;color:var(--muted);
+  font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:color .25s}
+.toc a::before{content:"";width:2rem;height:1px;background:var(--muted);transition:width .3s,background .3s}
+.toc a:hover,.toc a.active{color:var(--head)}
+.toc a:hover::before,.toc a.active::before{width:4rem;background:var(--head)}
+[hidden]{display:none!important}
+
+.side-links{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:0 0 1.4rem;padding:0;list-style:none}
+.side-links a{color:var(--muted);text-decoration:none;font-size:.88rem;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .25s,border-color .25s}
+.side-links a:hover{color:var(--accent);border-color:var(--accent)}
+.tools{display:flex;gap:.4rem;align-items:center}
+.tool{height:34px;min-width:34px;padding:0 .6rem;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;
+  font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:border-color .25s,color .25s,transform .25s}
+.tool:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- Sections ---------- */
+section{margin-bottom:5.5rem;scroll-margin-top:3rem}
+.sec-title{margin:0 0 1.6rem;color:var(--head);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.about p{margin:0 0 1rem;max-width:62ch}
+.about p:first-child{font-size:1.12em;color:var(--head)}
+
+/* Experience */
+.jobs{display:grid;gap:1.1rem}
+.job{display:grid;grid-template-columns:8.2rem 1fr;gap:1.2rem;padding:1.4rem 1.3rem;border-radius:12px;border:1px solid transparent;
+  transition:background .3s,border-color .3s,opacity .3s,transform .3s}
+.jobs:hover .job{opacity:.55}
+.jobs .job:hover{opacity:1;background:var(--card);border-color:var(--line);transform:translateX(4px)}
+.when{color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:.3rem;line-height:1.5}
+.job h4{margin:0;color:var(--head);font-size:1.05rem;font-weight:600;line-height:1.35}
+.job h4 .co{color:var(--accent)}
+.where{margin:.2rem 0 .9rem;color:var(--muted);font-size:.88rem}
+.job ul{margin:0;padding:0;list-style:none}
+.job li{position:relative;padding-left:1.15rem;margin-bottom:.55rem;font-size:.94em}
+.job li::before{content:"\25B9";position:absolute;left:0;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.chips li{margin:0;padding:.2rem .75rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.74rem;font-weight:600;letter-spacing:.02em}
+.chips li::before{display:none}
+.ext{display:inline-block;margin-top:.9rem;color:var(--head);font-size:.88rem;font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent);transition:color .25s}
+.ext:hover{color:var(--accent)}
+
+/* Skills */
+.skill{margin-bottom:1.6rem}
+.skill h4{margin:0 0 .6rem;color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.skill .chips{margin:0}
+.skill .chips li{font-size:.84rem;padding:.3rem .85rem;transition:transform .25s,background .25s,color .25s}
+.skill .chips li:hover{transform:translateY(-3px);background:var(--accent);color:#04100e}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;margin-top:2.2rem}
+.two h4{margin:0 0 .6rem;color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.two ul{margin:0;padding-left:1.1rem}.two li{margin-bottom:.4rem}.two li::marker{color:var(--accent)}
+
+/* Video */
+.video-frame{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.video-frame video,.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+
+/* Contact */
+.contact h3{margin:0 0 .6rem;color:var(--head);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em}
+.contact p{max-width:52ch;margin:0 0 1.5rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;
+  font-weight:600;font-size:.9rem;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px var(--accent-soft);background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#04100e}
+.btn.primary:hover{background:var(--accent);box-shadow:0 8px 24px var(--accent-soft)}
+
+footer{margin-top:3rem;color:var(--muted);font-size:.8rem}
+
+#top-btn{position:fixed;right:1.2rem;bottom:1.2rem;width:42px;height:42px;border-radius:50%;border:1px solid var(--accent);cursor:pointer;
+  background:var(--bg);color:var(--accent);font-size:1.05rem;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;z-index:70}
+#top-btn.show{opacity:1;pointer-events:auto;transform:none}
+#toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,20px);background:var(--accent);color:#04100e;padding:.55rem 1.1rem;border-radius:8px;
+  font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:90}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Mobile ---------- */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .side{position:relative;height:auto;padding:3.5rem 0 1.5rem}
+  .toc{display:none}
+  .side-links{margin-top:1.8rem}
+  main{padding-top:1.5rem}
+  .job{grid-template-columns:1fr;gap:.3rem;padding:1.2rem .4rem}
+  .jobs:hover .job{opacity:1}
+  .when{padding-top:0}
+}
+@media print{.bg-img,.bg-video,.bg-shade,.spot,#progress,#top-btn,.tools,.toc,#toast{display:none}
+  body{background:#fff;color:#000}.layout{display:block}.side{position:static;height:auto;padding:1rem 0}
+  .js .reveal{opacity:1;transform:none}h1,.role,.job h4{color:#000}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-img" aria-hidden="true"></div>
+<video id="bg-video" class="bg-video" muted loop playsinline preload="auto" aria-hidden="true">
+  <source src="background.mp4" type="video/mp4">
+</video>
+<div class="bg-shade" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<div id="progress"></div>
+
+<div class="layout">
+
+  <!-- ============ LEFT PANEL ============ -->
+  <header class="side">
+    <div>
+      <p class="eyebrow">Boston, MA</p>
+      <h1>Sanyukta Jadhav</h1>
+      <p class="role">Investment Product Analyst</p>
+      <p class="tag">Specializing in <span id="rotator">Equity Strategy</span></p>
+
+      <nav aria-label="Sections">
+        <ul class="toc">
+          <li><a href="#about" class="active">About</a></li>
+          <li><a href="#video" id="video-link" hidden>Video</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div>
+      <ul class="side-links">
+        <li><a href="mailto:jsanyukta18@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/sanyuktajadhav/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://connectwithsanyukta.my.canva.site/sanyuktajadhav" target="_blank" rel="noopener">Connect with Sanyukta ↗</a></li>
+        <li><a href="https://www.qbp.com/stories/2022-accountability-report-update" target="_blank" rel="noopener">QBP Story ↗</a></li>
+      </ul>
+      <div class="tools">
+        <button id="size-down" class="tool" type="button" aria-label="Smaller text" title="Smaller text">A&minus;</button>
+        <button id="size-up" class="tool" type="button" aria-label="Larger text" title="Larger text">A+</button>
+        <button id="font-btn" class="tool" type="button" aria-label="Change font" title="Change font">Aa</button>
+        <button id="theme" class="tool" type="button" aria-label="Toggle light and dark" title="Toggle light / dark">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ RIGHT CONTENT ============ -->
+  <main>
+
+    <section id="about" class="about">
+      <h2 class="sec-title reveal">About</h2>
+      <p class="reveal">Investment Product Analyst at MFS Investment Management, partnering with portfolio managers and strategists to support equity product strategies, including International Equity and Global SMID.</p>
+      <p class="reveal">I analyze performance attribution in FactSet (SPAR), Morningstar Direct, and Bloomberg, and turn the results into client presentations, product profiles, and RFP/DDQ responses for sales and distribution teams.</p>
+    </section>
+
+    <section id="video" hidden>
+      <h2 class="sec-title reveal">Introduction</h2>
+      <div class="video-frame reveal" id="video-frame">
+        <video id="intro-video" controls preload="metadata" playsinline>
+          <source src="intro.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="sec-title reveal">Experience</h2>
+      <div class="jobs">
+
+        <article class="job reveal">
+          <div class="when">June 2024 —<br>Present</div>
+          <div>
+            <h4>Equity Investment Product Analyst · <span class="co">MFS Investment Management</span></h4>
+            <p class="where">Global Product Group · Boston, MA</p>
+            <ul>
+              <li>Partner with Senior Strategists and Portfolio Managers to position International Equity and Global SMID strategies, turning investment philosophy and market outlook into product narratives and launch materials.</li>
+              <li>Analyze performance attribution in FactSet (SPAR) and Morningstar Direct against benchmarks and peers, linking results to macro trends and sector dynamics for competitive intelligence and client briefings.</li>
+              <li>Lead client presentations, attribution letters, and product profiles; coordinate with Legal and Compliance to validate data and keep messaging consistent across institutional, retail, and MFS Meridian Funds (Luxembourg SICAV) distribution.</li>
+              <li>Manage product inquiries from retail, institutional, and international distribution teams, translating portfolio analytics into accurate, timely responses for sales and clients.</li>
+              <li>Oversee investment books across mutual funds, CITs, SMAs, and ETFs ($25B+ AUM); automate reporting and marketing materials to improve data accuracy and support RFP/DDQ responses and product governance.</li>
+            </ul>
+            <ul class="chips"><li>International Equity</li><li>Global SMID</li><li>FactSet (SPAR)</li><li>Morningstar Direct</li><li>RFP/DDQ</li><li>Product Governance</li></ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Feb 2023 —<br>May 2023</div>
+          <div>
+            <h4>Fixed Income Product Reporting Analyst · <span class="co">Wellington Management</span></h4>
+            <p class="where">Investment Services and Technology Group · Boston, MA</p><!-- CONFIRM team name -->
+            <ul>
+              <li>Partnered with portfolio managers and fixed income specialists to support Emerging Market Debt strategies ($30B+ AUM) with performance reporting, market insights, and scenario analyses.</li><!-- CONFIRM AUM -->
+              <li>Produced monthly and quarterly fixed income whitepapers on macro trends, sovereign and corporate credit risk, rates, and currency exposure to inform portfolio positioning and risk management.</li>
+              <li>Developed client-facing performance summaries, risk attribution analyses, and portfolio strategy updates that improved transparency for institutional and wealth-management clients.</li>
+              <li>Built databases and dashboards for hard and local currency EM debt strategies; supported RFP/DDQ responses and attribution using Bloomberg Terminal and J.P. Morgan Asset Management tools.</li>
+            </ul>
+            <ul class="chips"><li>Emerging Market Debt</li><li>Bloomberg Terminal</li><li>Risk Attribution</li><li>RFP/DDQ</li></ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">June 2022 —<br>Aug 2022</div>
+          <div>
+            <h4>Credit Associate Intern · <span class="co">Quality Bicycle Products</span></h4>
+            <p class="where">Accounts Receivable Group · Bloomington, MN</p>
+            <ul>
+              <li>Streamlined credit analysis workflows by organizing due diligence materials and credit packages and reviewing borrower approvals, improving team operational efficiency by 45%.</li>
+              <li>Performed financial statement analysis and credit risk assessments for corporate clients with exposure up to $20M, using Reimer Plus and proprietary models to support lending decisions.</li>
+              <li>Built a credit risk framework with the Accounts Receivable team using trend analysis and new monitoring controls, reducing overdue receivables by 24%.</li>
+            </ul>
+            <ul class="chips"><li>Credit Analysis</li><li>Due Diligence</li><li>Risk Monitoring</li></ul>
+            <a class="ext" href="https://www.qbp.com/stories/2022-accountability-report-update" target="_blank" rel="noopener">QBP 2022 Accountability Report Update ↗</a>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Jan 2022 —<br>Apr 2022</div>
+          <div>
+            <h4>Consultant · <span class="co">Convergent Capital Partners LLC</span></h4>
+            <p class="where">Management Consulting Field Experience · Boston, MA</p>
+            <ul>
+              <li>Researched healthcare, technology, and consumer equities in Bloomberg, Capital IQ, and FactSet; modeled and presented 5 stock recommendations, contributing to a 10% increase in profitable investments.</li>
+              <li>Built and maintained a centralized due diligence database, improving market data efficiency by 20% and speeding equity research and investment decisions.</li><!-- CONFIRM: 20%, 50%, or 60% -->
+            </ul>
+            <ul class="chips"><li>Equity Research</li><li>Bloomberg</li><li>Capital IQ</li><li>FactSet</li></ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Feb 2019 —<br>Aug 2021</div>
+          <div>
+            <h4>Research Analyst · <span class="co">CRISIL Limited (An S&amp;P Global Company)</span></h4>
+            <p class="where">Client Investment Banking Analytics Group · Mumbai, India</p>
+            <ul>
+              <li>Validated client investment banking deal-by-deal revenue models through an analytical framework, scenario analyses, and assumption stress-tests, driving a $9M increase in client profitability.</li><!-- CONFIRM -->
+              <li>Conducted macroeconomic, performance, and thematic analyses to identify $28M in revenue potential for the Investment Banking division and inform strategic decisions.</li>
+              <li>Led ESG buy-side market entry in Central Europe, Middle East and Africa (CEMA), securing strategic partnerships and reaching 15% market share in the first year.</li><!-- CONFIRM "led" -->
+              <li>Collaborated with senior bankers on market research, identifying a $50M opportunity and building competitive landscape analyses for client pitches across three industry sectors.</li>
+            </ul>
+            <ul class="chips"><li>Revenue Models</li><li>Scenario Analysis</li><li>ESG</li><li>Competitive Landscape</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="sec-title reveal">Skills &amp; Technology</h2>
+      <div class="skill reveal"><h4>Financial Platforms</h4>
+        <ul class="chips"><li>Bloomberg Terminal</li><li>FactSet (SPAR)</li><li>Capital IQ</li><li>Morningstar Direct</li><li>AlphaSense</li><li>J.P. Morgan Asset Management Tools</li></ul></div>
+      <div class="skill reveal"><h4>Data &amp; Analytics</h4>
+        <ul class="chips"><li>Power BI</li><li>Tableau</li><li>R (RStudio)</li><li>Microsoft Excel</li><li>SQL (MySQL, academic)</li></ul></div>
+      <div class="skill reveal"><h4>CRM &amp; Proposal Tools</h4>
+        <ul class="chips"><li>Salesforce</li><li>Qvidian</li><li>Responsive</li><li>RFP360</li></ul></div>
+      <div class="skill reveal"><h4>AI-Enabled Tools</h4>
+        <ul class="chips"><li>Microsoft Copilot</li><li>ChatGPT</li></ul></div>
+
+      <div class="two">
+        <div class="reveal"><h4>Certifications</h4>
+          <ul><li>Bloomberg Market Concepts (Fixed Income, Equities, Economics, FX)</li><li>FINRA Securities Industry Essentials (SIE) Exam – In Progress</li></ul></div>
+        <div class="reveal"><h4>Extracurricular</h4>
+          <ul><li>Represented India on the U14 Girls’ National Soccer Team during a tour of Denmark; also played badminton.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h3 class="reveal">Let’s connect</h3>
+      <p class="reveal">Open to investment product, strategy, and client reporting roles in the Boston area.</p>
+      <div class="actions reveal">
+        <a class="btn primary" href="mailto:jsanyukta18@gmail.com">jsanyukta18@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/sanyuktajadhav/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://connectwithsanyukta.my.canva.site/sanyuktajadhav" target="_blank" rel="noopener">Connect with Sanyukta ↗</a>
+      </div>
+      <footer>© 2026 Sanyukta Jadhav</footer>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="top-btn" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast'), toastTimer;
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
+  }
+
+  /* ---------- Light / dark (black is the default) ---------- */
+  var themeBtn = document.getElementById('theme');
+  function paintTheme() { themeBtn.textContent = root.getAttribute('data-theme') === 'light' ? '☾' : '☀'; }
+  try { if (localStorage.getItem('theme2') === 'light') root.setAttribute('data-theme', 'light'); } catch (e) {}
+  paintTheme();
+  themeBtn.addEventListener('click', function () {
+    var light = root.getAttribute('data-theme') === 'light';
+    if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+    try { localStorage.setItem('theme2', light ? 'dark' : 'light'); } catch (e) {}
+    paintTheme();
+  });
+
+  /* ---------- Font and text size (remembered) ---------- */
+  var FONTS = [
+    { key: 'sans',    name: 'Modern Sans' },
+    { key: 'serif',   name: 'Classic Serif' },
+    { key: 'mono',    name: 'Mono' },
+    { key: 'grotesk', name: 'Grotesk' }
+  ];
+  var fontIdx = 0, scale = 1.06;
+  try {
+    var sf = localStorage.getItem('font2'), ss = parseFloat(localStorage.getItem('scale2'));
+    FONTS.forEach(function (f, i) { if (f.key === sf) fontIdx = i; });
+    if (!isNaN(ss) && ss >= 0.9 && ss <= 1.5) scale = ss;
+  } catch (e) {}
+  function applyType(msg) {
+    if (FONTS[fontIdx].key === 'sans') root.removeAttribute('data-font'); else root.setAttribute('data-font', FONTS[fontIdx].key);
+    root.style.setProperty('--scale', scale.toFixed(2));
+    try { localStorage.setItem('font2', FONTS[fontIdx].key); localStorage.setItem('scale2', scale.toFixed(2)); } catch (e) {}
+    if (msg) say(msg);
+  }
+  applyType();
+  document.getElementById('font-btn').addEventListener('click', function () {
+    fontIdx = (fontIdx + 1) % FONTS.length; applyType('Font: ' + FONTS[fontIdx].name);
+  });
+  document.getElementById('size-up').addEventListener('click', function () {
+    scale = Math.min(1.5, scale + 0.08); applyType('Text size: ' + Math.round(scale * 100) + '%');
+  });
+  document.getElementById('size-down').addEventListener('click', function () {
+    scale = Math.max(0.9, scale - 0.08); applyType('Text size: ' + Math.round(scale * 100) + '%');
+  });
+
+  /* ---------- Videos ---------- */
+  var bg = document.getElementById('bg-video');
+  if (bg && !reduceMotion) {
+    bg.addEventListener('playing', function () { bg.classList.add('on'); });
+    var p = bg.play && bg.play();
+    if (p && p.catch) { p.catch(function () {}); }
+  }
+  var vSection = document.getElementById('video'), vLink = document.getElementById('video-link');
+  function showVideo() { vSection.hidden = false; vLink.hidden = false; }
+  var cfg = window.PORTFOLIO_VIDEO || {};
+  if (cfg.youtube && /^[A-Za-z0-9_-]{6,}$/.test(cfg.youtube)) {
+    document.getElementById('video-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + cfg.youtube +
+      '?rel=0" title="Introduction video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    showVideo();
+  } else {
+    var intro = document.getElementById('intro-video');
+    if (intro) intro.addEventListener('loadedmetadata', showVideo);
+  }
+
+  /* ---------- Cursor spotlight ---------- */
+  if (!reduceMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener('pointermove', function (e) {
+      root.style.setProperty('--mx', e.clientX + 'px');
+      root.style.setProperty('--my', e.clientY + 'px');
+    }, { passive: true });
+  }
+
+  /* ---------- Progress bar and back-to-top ---------- */
+  var progress = document.getElementById('progress'), topBtn = document.getElementById('top-btn');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    topBtn.classList.toggle('show', h.scrollTop > 700);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+  /* ---------- Reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else { reveals.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---------- Rotating specialization ---------- */
+  var words = ['Equity Strategy', 'Performance Attribution', 'Client Reporting', 'Product Strategy', 'Competitive Intelligence'];
+  var rot = document.getElementById('rotator');
+  if (rot && !reduceMotion) {
+    var idx = 0;
+    setInterval(function () {
+      rot.classList.add('out');
+      setTimeout(function () { idx = (idx + 1) % words.length; rot.textContent = words[idx]; rot.classList.remove('out'); }, 350);
+    }, 2600);
+  }
+
+  /* ---------- Active section in the left menu ---------- */
+  var links = document.querySelectorAll('.toc a[href^="#"]'), secs = [];
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) secs.push({ link: a, el: s }); });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) secs.forEach(function (s) { s.link.classList.toggle('active', s.el === en.target); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    secs.forEach(function (s) { so.observe(s.el); });
+  }
+})();
+</script>
+
+</body>
+</html>
