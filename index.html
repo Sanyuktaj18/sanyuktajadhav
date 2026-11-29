@@ -25,8 +25,8 @@ window.PORTFOLIO_VIDEO = { youtube: '' };
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07090c;--text:#dde2ea;--muted:#8a93a3;--head:#f4f6fa;--accent:#5eead4;--accent-soft:rgba(94,234,212,.12);
-  --line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035);--shade-a:.5;--shade-b:.95;--spot:rgba(94,234,212,.10);
+  --bg:#07090c;--text:#e8ecf3;--muted:#c3cad6;--head:#f4f6fa;--accent:#5eead4;--accent-soft:rgba(94,234,212,.12);
+  --line:rgba(255,255,255,.12);--card:rgba(10,12,16,.55);--shade-a:.3;--shade-mid:.55;--shade-b:.62;--spot:rgba(94,234,212,.10);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--base:1rem;
 }
 :root[data-font="serif"]{--font:"Source Serif 4",Georgia,"Times New Roman",serif;--base:1.06rem}
@@ -34,7 +34,7 @@ window.PORTFOLIO_VIDEO = { youtube: '' };
 :root[data-font="grotesk"]{--font:"Space Grotesk","Inter",system-ui,Helvetica,Arial,sans-serif;--base:1rem}
 :root[data-theme="light"]{
   --bg:#f6f7f9;--text:#2a313c;--muted:#5d6675;--head:#0e1218;--accent:#0f766e;--accent-soft:rgba(15,118,110,.1);
-  --line:rgba(0,0,0,.1);--card:rgba(0,0,0,.025);--shade-a:.82;--shade-b:.96;--spot:rgba(15,118,110,.08);
+  --line:rgba(0,0,0,.1);--card:rgba(0,0,0,.025);--shade-a:.82;--shade-mid:.92;--shade-b:.96;--spot:rgba(15,118,110,.08);
 }
 
 *{box-sizing:border-box}
@@ -43,14 +43,15 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);fon
   -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 ::selection{background:var(--accent);color:#04100e}
 a{color:inherit}
+:root:not([data-theme="light"]) main,:root:not([data-theme="light"]) .side{text-shadow:0 1px 14px rgba(0,0,0,.65)}
 
 /* ---------- Background layers ---------- */
 .bg-img{position:fixed;inset:0;z-index:-4;background:url("nyc-skyline.jpg") center/cover no-repeat}
 .bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity 1.4s ease}
 .bg-video.on{opacity:1}
 .bg-shade{position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:linear-gradient(90deg,rgba(7,9,12,var(--shade-a)) 0%,rgba(7,9,12,.88) 55%,rgba(7,9,12,var(--shade-b)) 100%)}
-:root[data-theme="light"] .bg-shade{background:linear-gradient(90deg,rgba(246,247,249,var(--shade-a)) 0%,rgba(246,247,249,.92) 55%,rgba(246,247,249,var(--shade-b)) 100%)}
+  background:linear-gradient(90deg,rgba(7,9,12,var(--shade-a)) 0%,rgba(7,9,12,var(--shade-mid)) 50%,rgba(7,9,12,var(--shade-b)) 100%)}
+:root[data-theme="light"] .bg-shade{background:linear-gradient(90deg,rgba(246,247,249,var(--shade-a)) 0%,rgba(246,247,249,var(--shade-mid)) 50%,rgba(246,247,249,var(--shade-b)) 100%)}
 .spot{position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(620px circle at var(--mx,30%) var(--my,25%),var(--spot),transparent 70%)}
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:80}
